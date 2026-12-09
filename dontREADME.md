@@ -106,3 +106,20 @@ ID, Username, Email, Steps (Total, Month, Week, Today), Distance, Time (Total, M
 
 - Connected front end to backend :D
 - Need to format the data
+
+### 3/12/2026
+
+- Original Laptop I was coding on broke.
+- Attempted to fix it
+-
+
+### 8/12/2026
+
+- Attempted to get Vscode and Github installed on school laptop
+- On the one successful attempt I was unable to clone the repository
+
+### 9/12/2026
+
+- Managed to download website files through a zip file and was able to extract and open that in vscode
+- This enabled me to continue coding but there is still an issue
+- As of this period I am unable to run the website because I have not downloaded the required extensions for vscode.
