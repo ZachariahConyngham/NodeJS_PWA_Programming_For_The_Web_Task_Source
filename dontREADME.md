@@ -123,3 +123,8 @@ ID, Username, Email, Steps (Total, Month, Week, Today), Distance, Time (Total, M
 - Managed to download website files through a zip file and was able to extract and open that in vscode
 - This enabled me to continue coding but there is still an issue
 - As of this period I am unable to run the website because I have not downloaded the required extensions for vscode.
+
+### 11/12/2026
+
+- Rebuilt frontend to backend support
+- did not finish adding tthe other json files

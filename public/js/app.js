@@ -19,56 +19,27 @@ fetch("./fronEndData.json")
   .catch(function (err) {
     console.log("error: " + err);
   });
-function appendData(data) {
-  data.forEach(({ ID, Username, avatar } = rows) => {
+
+function appendDatafriends(data) {
+  appendDatastepstotal(data);
+  appendDatastepstotal(data);
+  appendDatastepstotal(data);
+  appendDatastepstotal(data);
+  appendDatastepstotal(data);
+  appendDatastepstotal(data);
+  appendDatastepstotal(data);
+  appendDatastepstotal(data);
+  appendDatastepstotal(data);
+}
+
+function appendDatastepstotal(data) {
+  data.forEach(({ ID, Username, avatar, Stepstotal } = rows) => {
     result += `
-        <section class="card" style="max-width: 320px">
-              <div style="text-align: center">
-                <img
-                  src="/images/images__3_-removebg-preview.png"
-                  class="card-img-top"
-                  alt="..."
-                  style="max-width: 165px"
-                />
-              </div>
-              <div class="card-body">
-                <h4 class="card-title">Steps Leaderboard</h4>
-                <p class="card-text">put top 5 or top 10 here</p>
-                <div class="btn-group" role="group" aria-label="Basic example">
-                  <button
-                    type="button"
-                    class="btn-solid theme-primary"
-                    name="Total_steps"
-                  >
-                    Total
-                  </button>
-                  <button
-                    type="button"
-                    class="btn-solid theme-primary"
-                    name="month_steps "
-                  >
-                    Monthly
-                  </button>
-                  <button
-                    type="button"
-                    class="btn-solid theme-primary"
-                    name="week_steps "
-                  >
-                    Weekly
-                  </button>
-                  <button
-                    type="button"
-                    class="btn-solid theme-primary"
-                    name="daily_steps "
-                  >
-                    Today
-                  </button>
-                </div>
-              </div>
-            </section>
+        <p><img src="${avatar}">, ${Username}: ${Stepstotal}</p>
         `;
   });
   document.querySelector(".contained").innerHTML = result;
+  result = "";
 }
 
 if ("serviceWorker" in navigator) {
