@@ -129,3 +129,5 @@ ID, Username, Email, Steps (Total, Month, Week, Today), Distance, Time (Total, M
 - Rebuilt frontend to backend support
 - added the other JSON files
 - Finished Leaderboard page
+- got 2/3 cards working on Home page
+- developed a greater hate for javascript

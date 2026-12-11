@@ -9,6 +9,96 @@
 const sqlite3 = require("sqlite3").verbose();
 const db = new sqlite3.Database("database/data_source.db");
 
+let leaderboarddaytotals = "[\n";
+db.all(
+  "SELECT * FROM Personal_data INNER JOIN Fitness_data ON Personal_data.ID=Fitness_data.ID ORDER BY Fitness_Data.Steps_day DESC LIMIT 10",
+  function (err, rows) {
+    let myCounter = 0;
+    rows.forEach(function (row) {
+      // console.log(row.extID + ": " + row.name + ": " + row.hyperlink + ": " + row.about + ": " + row.image + ": " + row.language);
+      leaderboarddaytotals =
+        leaderboarddaytotals +
+        '{\n"ID":' +
+        row.ID +
+        ',\n"Username":"' +
+        row.Username +
+        '",\n"Email":"' +
+        row.Email +
+        '",\n"Avatar":"' +
+        row.Avatar +
+        '",\n"Stepstoday":"' +
+        row.Steps_day +
+        '",\n"Distance":"' +
+        row.Distance +
+        '",\n"Todaytime":"' +
+        row.Time_day;
+      myCounter++;
+      if (myCounter == rows.length) {
+        leaderboarddaytotals = leaderboarddaytotals + '"\n}\n';
+      } else {
+        leaderboarddaytotals = leaderboarddaytotals + '"\n},\n';
+      }
+    });
+
+    // console.log(leaderboardtotals);
+    var fs = require("fs");
+    fs.writeFile(
+      "public/frontEndDatadaytotals.json",
+      leaderboarddaytotals + "]",
+      function (err) {
+        if (err) {
+          console.log(err);
+        }
+      },
+    );
+  },
+);
+
+let friendlist = "[\n";
+db.all(
+  "SELECT * FROM Personal_data INNER JOIN Fitness_data ON Personal_data.ID=Fitness_data.ID ORDER BY Fitness_Data.Steps_day",
+  function (err, rows) {
+    let myCounter = 0;
+    rows.forEach(function (row) {
+      // console.log(row.extID + ": " + row.name + ": " + row.hyperlink + ": " + row.about + ": " + row.image + ": " + row.language);
+      friendlist =
+        friendlist +
+        '{\n"ID":' +
+        row.ID +
+        ',\n"Username":"' +
+        row.Username +
+        '",\n"Email":"' +
+        row.Email +
+        '",\n"Avatar":"' +
+        row.Avatar +
+        '",\n"Stepstotal":"' +
+        row.Steps_total +
+        '",\n"Distance":"' +
+        row.Distance +
+        '",\n"Totaltime":"' +
+        row.Time_total;
+      myCounter++;
+      if (myCounter == rows.length) {
+        friendlist = friendlist + '"\n}\n';
+      } else {
+        friendlist = friendlist + '"\n},\n';
+      }
+    });
+
+    // console.log(leaderboardtotals);
+    var fs = require("fs");
+    fs.writeFile(
+      "public/frontEndDatafriendlist.json",
+      friendlist + "]",
+      function (err) {
+        if (err) {
+          console.log(err);
+        }
+      },
+    );
+  },
+);
+
 let mystepstotal = "[\n";
 db.all(
   "SELECT * FROM Personal_data INNER JOIN Fitness_data ON Personal_data.ID=Fitness_data.ID ORDER BY Fitness_Data.Steps_total DESC LIMIT 10",
