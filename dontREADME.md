@@ -127,4 +127,5 @@ ID, Username, Email, Steps (Total, Month, Week, Today), Distance, Time (Total, M
 ### 11/12/2026
 
 - Rebuilt frontend to backend support
-- did not finish adding tthe other json files
+- added the other JSON files
+- Finished Leaderboard page

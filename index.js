@@ -9,15 +9,15 @@
 const sqlite3 = require("sqlite3").verbose();
 const db = new sqlite3.Database("database/data_source.db");
 
-let myString = "[\n";
+let mystepstotal = "[\n";
 db.all(
-  "SELECT * FROM Personal_data INNER JOIN Fitness_data ON Personal_data.ID=Fitness_data.ID ORDER BY Fitness_Data.Steps_total DESC",
+  "SELECT * FROM Personal_data INNER JOIN Fitness_data ON Personal_data.ID=Fitness_data.ID ORDER BY Fitness_Data.Steps_total DESC LIMIT 10",
   function (err, rows) {
     let myCounter = 0;
     rows.forEach(function (row) {
       // console.log(row.extID + ": " + row.name + ": " + row.hyperlink + ": " + row.about + ": " + row.image + ": " + row.language);
-      myString =
-        myString +
+      mystepstotal =
+        mystepstotal +
         '{\n"ID":' +
         row.ID +
         ',\n"Username":"' +
@@ -27,89 +27,20 @@ db.all(
         '",\n"Avatar":"' +
         row.Avatar +
         '",\n"Stepstotal":"' +
-        row.Steps_total +
-        '",\n"Stepsmonth":"' +
-        row.Steps_month +
-        '",\n"Stepsweek":"' +
-        row.Steps_week +
-        '",\n"Stepsday":"' +
-        row.Steps_day +
-        '",\n"Distance":"' +
-        row.Distance +
-        '",\n"Totaltime":"' +
-        row.Time_total +
-        '",\n"Monthtime":"' +
-        row.Time_month +
-        '",\n"Weektime":"' +
-        row.Time_week +
-        '",\n"Daytime":"' +
-        row.Time_day;
+        row.Steps_total;
       myCounter++;
       if (myCounter == rows.length) {
-        myString = myString + '"\n}\n';
+        mystepstotal = mystepstotal + '"\n}\n';
       } else {
-        myString = myString + '"\n},\n';
+        mystepstotal = mystepstotal + '"\n},\n';
       }
     });
 
-    // console.log(myString);
-    var fs = require("fs");
-    fs.writeFile("public/frontEndData.json", myString + "]", function (err) {
-      if (err) {
-        console.log(err);
-      }
-    });
-  },
-);
-
-let myString1 = "[\n";
-db.all(
-  "SELECT * FROM Personal_data INNER JOIN Fitness_data ON Personal_data.ID=Fitness_data.ID",
-  function (err, rows) {
-    let myCounter = 0;
-    rows.forEach(function (row) {
-      // console.log(row.extID + ": " + row.name + ": " + row.hyperlink + ": " + row.about + ": " + row.image + ": " + row.language);
-      myString1 =
-        myString1 +
-        '{\n"ID":' +
-        row.ID +
-        ',\n"Username":"' +
-        row.Username +
-        '",\n"Email":"' +
-        row.Email +
-        '",\n"Avatar":"' +
-        row.Avatar +
-        '",\n"Stepstotal":"' +
-        row.Steps_total +
-        '",\n"Stepsmonth":"' +
-        row.Steps_month +
-        '",\n"Stepsweek":"' +
-        row.Steps_week +
-        '",\n"Stepsday":"' +
-        row.Steps_day +
-        '",\n"Distance":"' +
-        row.Distance +
-        '",\n"Totaltime":"' +
-        row.Time_total +
-        '",\n"Monthtime":"' +
-        row.Time_month +
-        '",\n"Weektime":"' +
-        row.Time_week +
-        '",\n"Daytime":"' +
-        row.Time_day;
-      myCounter++;
-      if (myCounter == rows.length) {
-        myString1 = myString1 + '"\n}\n';
-      } else {
-        myString1 = myString1 + '"\n},\n';
-      }
-    });
-
-    // console.log(myString);
+    // console.log(mystepstotal);
     var fs = require("fs");
     fs.writeFile(
-      "public/frontEndDatasteps2.json",
-      myString1 + "]",
+      "public/frontEndDatasteps.json",
+      mystepstotal + "]",
       function (err) {
         if (err) {
           console.log(err);
@@ -118,6 +49,134 @@ db.all(
     );
   },
 );
+
+let mydistance = "[\n";
+db.all(
+  "SELECT * FROM Personal_data INNER JOIN Fitness_data ON Personal_data.ID=Fitness_data.ID ORDER BY Fitness_Data.Distance DESC LIMIT 10",
+  function (err, rows) {
+    let myCounter = 0;
+    rows.forEach(function (row) {
+      // console.log(row.extID + ": " + row.name + ": " + row.hyperlink + ": " + row.about + ": " + row.image + ": " + row.language);
+      mydistance =
+        mydistance +
+        '{\n"ID":' +
+        row.ID +
+        ',\n"Username":"' +
+        row.Username +
+        '",\n"Email":"' +
+        row.Email +
+        '",\n"Avatar":"' +
+        row.Avatar +
+        '",\n"Distance":"' +
+        row.Distance;
+      myCounter++;
+      if (myCounter == rows.length) {
+        mydistance = mydistance + '"\n}\n';
+      } else {
+        mydistance = mydistance + '"\n},\n';
+      }
+    });
+
+    // console.log(myString);
+    var fs = require("fs");
+    fs.writeFile(
+      "public/frontEndDatadist.json",
+      mydistance + "]",
+      function (err) {
+        if (err) {
+          console.log(err);
+        }
+      },
+    );
+  },
+);
+
+let mytimetotal = "[\n";
+db.all(
+  "SELECT * FROM Personal_data INNER JOIN Fitness_data ON Personal_data.ID=Fitness_data.ID ORDER BY Fitness_Data.Time_total DESC LIMIT 10",
+  function (err, rows) {
+    let myCounter = 0;
+    rows.forEach(function (row) {
+      // console.log(row.extID + ": " + row.name + ": " + row.hyperlink + ": " + row.about + ": " + row.image + ": " + row.language);
+      mytimetotal =
+        mytimetotal +
+        '{\n"ID":' +
+        row.ID +
+        ',\n"Username":"' +
+        row.Username +
+        '",\n"Email":"' +
+        row.Email +
+        '",\n"Avatar":"' +
+        row.Avatar +
+        '",\n"Totaltime":"' +
+        row.Time_total;
+      myCounter++;
+      if (myCounter == rows.length) {
+        mytimetotal = mytimetotal + '"\n}\n';
+      } else {
+        mytimetotal = mytimetotal + '"\n},\n';
+      }
+    });
+
+    // console.log(myString);
+    var fs = require("fs");
+    fs.writeFile(
+      "public/frontEndDatatime.json",
+      mytimetotal + "]",
+      function (err) {
+        if (err) {
+          console.log(err);
+        }
+      },
+    );
+  },
+);
+
+/*
+let mytimetotal = "[\n";
+db.all(
+  "SELECT * FROM Personal_data INNER JOIN Fitness_data ON Personal_data.ID=Fitness_data.ID",
+  function (err, rows) {
+    let myCounter = 0;
+    rows.forEach(function (row) {
+      // console.log(row.extID + ": " + row.name + ": " + row.hyperlink + ": " + row.about + ": " + row.image + ": " + row.language);
+      mytimetotal =
+        mytimetotal +
+        '{\n"ID":' +
+        row.ID +
+        ',\n"Username":"' +
+        row.Username +
+        '",\n"Email":"' +
+        row.Email +
+        '",\n"Avatar":"' +
+        row.Avatar +
+        '",\n"Stepstotal":"' +
+        row.Steps_total +
+        '",\n"Stepsmonth":"' +
+        row.Steps_month +
+        '",\n"Stepsweek":"' +
+        row.Steps_week +
+        '",\n"Stepsday":"' +
+        row.Steps_day +
+        '",\n"Distance":"' +
+        row.Distance +
+        '",\n"Totaltime":"' +
+        row.Time_total +
+        '",\n"Monthtime":"' +
+        row.Time_month +
+        '",\n"Weektime":"' +
+        row.Time_week +
+        '",\n"Daytime":"' +
+        row.Time_day;
+      myCounter++;
+      if (myCounter == rows.length) {
+        mytimetotal = mytimetotal + '"\n}\n';
+      } else {
+        mytimetotal = mytimetotal + '"\n},\n';
+      }
+    });
+
+*/
 
 const express = require("express");
 const path = require("path");

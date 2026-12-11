@@ -55,7 +55,7 @@ SELECT Personal_Data.Username, Personal_Data.Avatar, Fitness_Data.Steps_total
 FROM Personal_Data
 INNER JOIN Fitness_Data ON Personal_Data.ID=Fitness_Data.ID
 ORDER BY Fitness_Data.Steps_total DESC;
-
+ 
 SELECT Personal_Data.Username, Personal_Data.Avatar, Fitness_Data.Steps_month
 FROM Personal_Data
 INNER JOIN Fitness_Data ON Personal_Data.ID=Fitness_Data.ID
