@@ -43,7 +43,7 @@ db.all(
     // console.log(leaderboardtotals);
     var fs = require("fs");
     fs.writeFile(
-      "public/frontEndDatadaytotals.json",
+      "public/JSON/frontEndDatadaytotals.json",
       leaderboarddaytotals + "]",
       function (err) {
         if (err) {
@@ -88,7 +88,7 @@ db.all(
     // console.log(leaderboardtotals);
     var fs = require("fs");
     fs.writeFile(
-      "public/frontEndDatafriendlist.json",
+      "public/JSON/frontEndDatafriendlist.json",
       friendlist + "]",
       function (err) {
         if (err) {
@@ -129,7 +129,7 @@ db.all(
     // console.log(mystepstotal);
     var fs = require("fs");
     fs.writeFile(
-      "public/frontEndDatasteps.json",
+      "public/JSON/frontEndDatasteps.json",
       mystepstotal + "]",
       function (err) {
         if (err) {
@@ -170,7 +170,7 @@ db.all(
     // console.log(myString);
     var fs = require("fs");
     fs.writeFile(
-      "public/frontEndDatadist.json",
+      "public/JSON/frontEndDatadist.json",
       mydistance + "]",
       function (err) {
         if (err) {
@@ -211,7 +211,7 @@ db.all(
     // console.log(myString);
     var fs = require("fs");
     fs.writeFile(
-      "public/frontEndDatatime.json",
+      "public/JSON/frontEndDatatime.json",
       mytimetotal + "]",
       function (err) {
         if (err) {
@@ -321,6 +321,60 @@ app.post("/add.html", function (req, res) {
         );
       },
     );
+  });
+});
+
+app.post("/signup", async (req, res) => {
+  const { fName, email, password, passwordConf } = req.body;
+
+  try {
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    const query = `INSERT INTO Personal_Data (Username, Email, Avatar) VALUES (?, ?, ?)`;
+    const params = [fName, email, hashedPassword];
+    console.log(query, params);
+    db.run(query, params, function (err) {
+      if (err) {
+        console.log(err);
+        if (err.message.includes("UNIQUE constraint failed")) {
+          return res
+            .status(400)
+            .json({ error: "Phone or Email is already linked to an account." });
+        } else {
+          return res.status(500).json({ error: "Database error." });
+        }
+      }
+
+      res.json({ redirectUrl: "/index.html" });
+    });
+  } catch (error) {
+    res.status(500).json({ error: "Server error." });
+  }
+});
+
+app.post("/login", (req, res) => {
+  const { identifier, password } = req.body;
+
+  if (!identifier || !password) {
+    return res
+      .status(400)
+      .json({ error: "Username and Password are required." });
+  }
+
+  const query = `SELECT * FROM users_public WHERE phone = ? OR email = ?`;
+  const params = [identifier, identifier];
+  db.get(query, params, async (err, user) => {
+    if (err) {
+      return res.status(500).json({ error: "Server error. Please try again." });
+    }
+    if (!user || !(await bcrypt.compare(password, user.password))) {
+      return res.status(401).json({ error: "Invalid login or password." });
+    }
+
+    req.session.userId = user.id;
+    req.session.name = [user.first_name, user.last_name];
+    console.log(req.session, user);
+    res.json({ redirectUrl: "/" });
   });
 });
 

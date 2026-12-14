@@ -17,6 +17,66 @@ ID, Username, Email, Steps (Total, Month, Week, Today), Distance, Time (Total, M
 | 1   | godzilla42 | godzilla42@gmail.com |      10       |       4       |      1       |      0      |         3         |           10           | image.png |
 | 2   | godzilla43 | godzilla43@gmail.com |      10       |       4       |      3       |      2      |         4         |           20           |  tim.png  |
 
+![Database Structure](/public/images/databas.png)
+
+## Lighthouse reports
+
+### Expected outcome:
+
+#### Home page:
+
+- High performance
+- Good accessibility
+- Good best practices
+- not great SEO
+
+#### Leaderboard page:
+
+- High performance
+- Good accessibility
+- Good best practices
+- not great SEO
+
+#### MyStats page
+
+- High performance
+- Mediocre accessibility
+- Good best practices
+- not great SEO
+
+### Actual outcome:
+
+#### Home page:
+
+![Home](</public/images/Lighthouse - Home.png>)
+
+- No Alt text on images
+- Meta description missing
+
+#### Leaderboard page:
+
+![Leaderboard](</public/images/Lighthouse - Leaderboard.png>)
+
+- No Alt text on images
+- Meta description missing
+
+#### MyStats page:
+
+![Mystats](</public/images/Lighthouse - Mystats.png>)
+
+- No Alt text on images
+
+## Dir Structure
+
+![dir structure](/public/images/nuhuh.png)
+
+## SQL queries
+
+| Query                                                                                                                                    | Explanation                                                                                                    | What it was used for |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------- |
+| SELECT \* FROM Personal_data INNER JOIN Fitness_data ON Personal_data.ID=Fitness_data.ID ORDER BY Fitness_Data.Time_total DESC LIMIT 10  | Combines the tables Personal_data and Fitness_data into 1 table, orders it by Time_total and shows the top 10  |
+| SELECT \* FROM Personal_data INNER JOIN Fitness_data ON Personal_data.ID=Fitness_data.ID ORDER BY Fitness_Data.Steps_total DESC LIMIT 10 | Combines the tables Personal_data and Fitness_data into 1 table, orders it by Steps_total and shows the top 10 |
+
 ## Storyboard
 
 - 3 to 4 pages
@@ -131,3 +191,17 @@ ID, Username, Email, Steps (Total, Month, Week, Today), Distance, Time (Total, M
 - Finished Leaderboard page
 - got 2/3 cards working on Home page
 - developed a greater hate for javascript
+
+### 14/12/2026
+
+- Cut 2 pages to finish in time
+- Completed documentation (Lighthouse report, Dir Structure, Database diagram)
+- AHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+- Attempted to integrate the code Kai donated
+- Was not able to complete the final page
+- Current state:
+  - Home page complete: can search for other people and look at the top people
+  - Leaderboard page complete: Can see the top 10 for all 3 categories
+  - Mystats page incomplete: Sign in/Sign up not working, ability to update your stats not working
+  - Friends page: intergrated into Home page
+  - Login page: integrated into Mystats page

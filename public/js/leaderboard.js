@@ -1,7 +1,7 @@
 // basic data
 
 let result = "";
-fetch("./frontEndDatadist.json")
+fetch("./JSON/frontEndDatadist.json")
   .then(function (response) {
     return response.json();
   })
@@ -12,7 +12,7 @@ fetch("./frontEndDatadist.json")
     console.log("error: " + err);
   });
 
-fetch("./frontEndDatatime.json")
+fetch("./JSON/frontEndDatatime.json")
   .then(function (response) {
     return response.json();
   })
@@ -23,7 +23,7 @@ fetch("./frontEndDatatime.json")
     console.log("error: " + err);
   });
 
-fetch("./frontEndDatasteps.json")
+fetch("./JSON/frontEndDatasteps.json")
   .then(function (response) {
     return response.json();
   })
@@ -35,9 +35,9 @@ fetch("./frontEndDatasteps.json")
   });
 
 function appendDatadist(data) {
-  data.forEach(({ ID, Username, avatar, Distance } = rows) => {
+  data.forEach(({ ID, Username, Avatar, Distance } = rows) => {
     result += `
-        <p><img src="${avatar}">, ${Username}: ${Distance}</p>
+        <p><img src="${Avatar}">, ${Username}: ${Distance}</p>
         `;
   });
   document.querySelector(".dist").innerHTML = result;
@@ -45,9 +45,9 @@ function appendDatadist(data) {
 }
 
 function appendDatatime(data) {
-  data.forEach(({ ID, Username, avatar, Totaltime } = rows) => {
+  data.forEach(({ ID, Username, Avatar, Totaltime } = rows) => {
     result += `
-        <p><img src="${avatar}">, ${Username}: ${Totaltime}</p>
+        <p><img src="${Avatar}">, ${Username}: ${Totaltime}</p>
         `;
   });
   document.querySelector(".time").innerHTML = result;
@@ -55,9 +55,9 @@ function appendDatatime(data) {
 }
 
 function appendDatasteps(data) {
-  data.forEach(({ ID, Username, avatar, Stepstotal } = rows) => {
+  data.forEach(({ ID, Username, Avatar, Stepstotal } = rows) => {
     result += `
-        <p><img src="${avatar}">, ${Username}: ${Stepstotal}</p>
+        <p><img src="${Avatar}">, ${Username}: ${Stepstotal}</p>
         `;
   });
   document.querySelector(".steps").innerHTML = result;

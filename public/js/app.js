@@ -1,7 +1,7 @@
 // basic data
 
 let result = "";
-fetch("./frontEndDatadist.json")
+fetch("./js/frontEndDatadist.json")
   .then(function (response) {
     return response.json();
   })
@@ -12,7 +12,7 @@ fetch("./frontEndDatadist.json")
     console.log("error: " + err);
   });
 
-fetch("./frontEndDatatime.json")
+fetch("./js/frontEndDatatime.json")
   .then(function (response) {
     return response.json();
   })
@@ -23,7 +23,7 @@ fetch("./frontEndDatatime.json")
     console.log("error: " + err);
   });
 
-fetch("./frontEndDatasteps.json")
+fetch("./js/frontEndDatasteps.json")
   .then(function (response) {
     return response.json();
   })
@@ -34,7 +34,7 @@ fetch("./frontEndDatasteps.json")
     console.log("error: " + err);
   });
 
-fetch("./frontEndDatadaytotals.json")
+fetch("./js/frontEndDatadaytotals.json")
   .then(function (response) {
     return response.json();
   })
@@ -93,7 +93,7 @@ const doxfriends = document.getElementById("stalkyourfriends");
 const locatedfriend = document.getElementById("getdoxxedlol");
 let doxxedfriends = [];
 
-fetch("./frontEndDatatotals.json")
+fetch("./js/frontEndDatatotals.json")
   .then((response) => response.json())
   .then((data) => {
     doxxedfriends = data;

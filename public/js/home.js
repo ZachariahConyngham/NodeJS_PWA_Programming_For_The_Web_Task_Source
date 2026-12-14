@@ -1,5 +1,5 @@
 let result = "";
-fetch("./frontEndDatadaytotals.json")
+fetch("./JSON/frontEndDatadaytotals.json")
   .then(function (response) {
     return response.json();
   })
@@ -27,7 +27,7 @@ const doxfriends = document.getElementById("stalkyourfriends");
 const locatedfriend = document.getElementById("getdoxxedlol");
 let doxxedfriends = [];
 
-fetch("./frontEndDatafriendlist.json")
+fetch("./JSON/frontEndDatafriendlist.json")
   .then((response) => response.json())
   .then((data) => {
     doxxedfriends = data;
